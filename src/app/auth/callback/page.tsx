@@ -11,7 +11,7 @@ export default function AuthCallback() {
   useEffect(() => {
     const supabase = createClient();
     let isSyncing = false;
-    
+
     // Hàm thực hiện đồng bộ báo qua backend
     const syncWithBackend = async () => {
       if (isSyncing) return;
@@ -28,6 +28,7 @@ export default function AuthCallback() {
         setTimeout(() => router.push("/auth/login?error=sync_failed"), 3000);
       }
     };
+    
 
     // Kiểm tra trực tiếp session nếu mã exchange đã được lưu kịp
     supabase.auth.getSession().then(({ data: { session } }) => {

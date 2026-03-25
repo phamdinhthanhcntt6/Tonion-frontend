@@ -1,0 +1,3 @@
+const LAYOUT_MAX_WIDTH_PX = 1440;
+
+export { LAYOUT_MAX_WIDTH_PX };
