@@ -1,8 +1,7 @@
+import GoogleLoginButton from "@/components/features/auth/google-login-button";
 import SignUpForm from "@/components/features/auth/signup/signup-form";
 import { Button } from "@/components/ui/button";
-import { icons } from "@/configs/icon";
 import { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -23,10 +22,9 @@ const SignUpPage = () => {
         </Link>
       </span>
       <div className="flex gap-x-4 w-full">
-        <Button className="bg-white! text-black! flex-1 border-black">
-          <Image src={icons.google} alt="google" width={24} height={24} />
-          Sign up with Google
-        </Button>
+        <div className="flex gap-x-4 w-full">
+          <GoogleLoginButton />
+        </div>
         <Button className="bg-white! text-black! hidden">Facebook</Button>
         <Button className="bg-white! text-black! hidden">Apple</Button>
       </div>

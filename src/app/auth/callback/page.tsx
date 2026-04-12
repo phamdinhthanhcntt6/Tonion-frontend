@@ -1,8 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import api from "@/services/api"; // Axios instance đã có Interceptor của bạn
 import { createClient } from "@/utils/supabase/client";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function AuthCallback() {
   const router = useRouter();
@@ -17,18 +17,14 @@ export default function AuthCallback() {
       if (isSyncing) return;
       isSyncing = true;
       try {
-        console.log("⏳ Bắt đầu gọi API đồng bộ...");
         // API Interceptor sẽ lấy access token hiện tại gắn vào header
-        const response = await api.post("/auth/sync");
-        console.log("✅ Đồng bộ thành công:", response.data);
+        await api.post("/auth/sync");
         router.push("/");
       } catch (error) {
-        console.error("❌ Lỗi đồng bộ dữ liệu:", error);
-        setErrorMsg("Lỗi đồng bộ dữ liệu với Backend.");
+        setErrorMsg("Lỗi đồng bộ dữ liệu với Backend: " + error);
         setTimeout(() => router.push("/auth/login?error=sync_failed"), 3000);
       }
     };
-    
 
     // Kiểm tra trực tiếp session nếu mã exchange đã được lưu kịp
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -52,7 +48,7 @@ export default function AuthCallback() {
   }, [router]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-slate-900 text-white">
+    <div className="flex flex-col items-center justify-center bg-white">
       <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500 mb-4"></div>
       <p className="text-lg font-medium">
         {errorMsg || "Đang hoàn tất đăng nhập và đồng bộ dữ liệu..."}

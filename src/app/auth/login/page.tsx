@@ -1,4 +1,4 @@
-import GoogleLoginButton from "@/components/features/auth/login/google-login-button";
+import GoogleLoginButton from "@/components/features/auth/google-login-button";
 import LoginForm from "@/components/features/auth/login/login-form";
 import { Metadata } from "next";
 import Link from "next/link";
