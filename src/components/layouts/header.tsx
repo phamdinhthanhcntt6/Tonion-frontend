@@ -11,7 +11,7 @@ import { Button } from "../ui/button";
 
 const Header = () => {
   return (
-    <div className="bg-white px-4 flex justify-between items-center p-2 shadow-2xl">
+    <div className="bg-white px-4 flex justify-between items-center p-2">
       <span className="flex gap-x-4 items-center">
         <Menu color="#52616B" />
         <InputGroup className="max-w-xs">

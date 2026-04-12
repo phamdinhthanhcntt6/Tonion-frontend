@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description:
     "Khám phá và phát nhạc trên Tonion Streaming — danh sách phát, album và nhiều hơn nữa.",
   openGraph: {
-    title: "Music | Tonion Streaming",
+    title: "Music | Tonion",
     description:
       "Khám phá và phát nhạc trên Tonion Streaming — danh sách phát, album và nhiều hơn nữa.",
   },
